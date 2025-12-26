@@ -3,12 +3,17 @@ import { Menu } from 'lucide-react';
 import { Sidebar } from './Sidebar';
 import { Button } from '../ui/Button';
 
-export function DashboardLayout({ children }) {
+export function DashboardLayout({ children, activePage, onNavigate }) {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <div className='min-h-screen bg-slate-50 flex'>
-      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
+        activePage={activePage}
+        onNavigate={onNavigate}
+      />
 
       <div className='flex-1 flex flex-col min-w-0'>
         {/* Mobile Header */}

@@ -2,12 +2,17 @@ import { LayoutDashboard, Clock, Settings, LogOut, X } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import { Button } from '../ui/Button';
 
-export function Sidebar({ isOpen, onClose }) {
+export function Sidebar({ isOpen, onClose, activePage, onNavigate }) {
   const menuItems = [
-    { icon: LayoutDashboard, label: 'Dashboard', active: true },
-    { icon: Clock, label: 'Schedule', active: false },
-    { icon: Settings, label: 'Settings', active: false },
+    { icon: LayoutDashboard, label: 'Dashboard', id: 'dashboard' },
+    { icon: Clock, label: 'Schedule', id: 'schedule' },
+    { icon: Settings, label: 'Settings', id: 'settings' },
   ];
+
+  const handleNavigation = (id) => {
+    onNavigate(id);
+    if (window.innerWidth < 1024) onClose();
+  };
 
   return (
     <>
@@ -47,10 +52,11 @@ export function Sidebar({ isOpen, onClose }) {
         <nav className='flex-1 p-4 space-y-1'>
           {menuItems.map((item) => (
             <button
-              key={item.label}
+              key={item.id}
+              onClick={() => handleNavigation(item.id)}
               className={cn(
                 'w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
-                item.active
+                activePage === item.id
                   ? 'bg-blue-50 text-blue-600'
                   : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'
               )}
@@ -58,7 +64,7 @@ export function Sidebar({ isOpen, onClose }) {
               <item.icon
                 className={cn(
                   'w-5 h-5',
-                  item.active ? 'text-blue-600' : 'text-slate-400'
+                  activePage === item.id ? 'text-blue-600' : 'text-slate-400'
                 )}
               />
               {item.label}
